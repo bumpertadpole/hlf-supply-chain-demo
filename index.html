@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HLF Supply Chain – Animated Walkthrough</title>
+    <style>
+      :root {
+        --bg: #f7f7fb;
+        --ink: #0f172a; /* slate-900 */
+        --muted: #64748b; /* slate-500 */
+        --accent: #6ee7b7; /* green-300 */
+        --accent-2: #93c5fd; /* blue-300 */
+        --accent-3: #fda4af; /* rose-300 */
+        --accent-4: #fde68a; /* amber-300 */
+        --card: #ffffff;
+        --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-rounded, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+          "Segoe UI Emoji";
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .wrap {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 24px;
+      }
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 6px;
+      }
+      .title h1 {
+        font-size: clamp(20px, 3vw, 34px);
+        margin: 0;
+      }
+      .subtitle {
+        color: var(--muted);
+        margin: 0 0 20px;
+        font-size: 14px;
+      }
+
+      .stage {
+        background: var(--card);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        padding: 18px;
+      }
+      .flex {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .panel {
+        flex: 1 1 280px;
+        background: var(--card);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 16px;
+      }
+      .panel h3 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      button {
+        appearance: none;
+        border: 0;
+        background: #111827;
+        color: white;
+        padding: 10px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      button.secondary {
+        background: #334155;
+      }
+      button.ghost {
+        background: #e2e8f0;
+        color: #111827;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .legend {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        color: #334155;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+
+      /* Cartoonish stroke styles */
+      .cartoon-stroke {
+        stroke: #1f2937;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cartoon-fill {
+        fill: #fff;
+      }
+      .label {
+        font-size: 12px;
+        fill: #0f172a;
+        font-weight: 700;
+      }
+
+      .callout {
+        font-size: 13px;
+        color: #0f172a;
+        background: #ecfeff;
+        border: 2px dashed #06b6d4;
+        padding: 10px 12px;
+        border-radius: 14px;
+      }
+
+      .kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        background: #e2e8f0;
+        border-radius: 6px;
+        padding: 2px 6px;
+      }
+
+      .footer {
+        margin-top: 14px;
+        font-size: 12px;
+        color: #475569;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+      }
+
+      .status-card {
+        margin: 12px 0 20px;
+        background: var(--card);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 12px 14px;
+      }
+      .status-title {
+        font-weight: 700;
+        font-size: 12px;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin-bottom: 4px;
+      }
+      .status-body {
+        font-size: 14px;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="title">
+        <svg
+          width="36"
+          height="36"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+            fill="#a7f3d0"
+            stroke="#0f172a"
+            stroke-width="2"
+          />
+          <path
+            d="M7 12h10M12 7v10"
+            stroke="#0f172a"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <h1>Hyperledger Fabric Supply‑Chain (Animated Overview)</h1>
+      </div>
+      <p class="subtitle">
+        Click
+        <span class="kbd">▶︎ Next</span> to watch assets travel.
+      </p>
+
+      <div id="statusCard" class="status-card">
+        <div class="status-title">Current stage</div>
+        <div class="status-body">
+          <span id="statusStation">Mining</span> —
+          <span id="statusAction">Create Asset</span>
+        </div>
+      </div>
+
+      <div class="flex">
+        <div class="stage" style="flex: 2 1 520px">
+          <!-- Responsive SVG stage -->
+          <svg
+            id="scene"
+            viewBox="0 0 1100 420"
+            width="100%"
+            height="auto"
+            role="img"
+            aria-label="Animated supply chain scene"
+          >
+            <defs>
+              <filter id="squiggle">
+                <feTurbulence
+                  baseFrequency="0.005 0.01"
+                  numOctaves="1"
+                  seed="2"
+                  type="fractalNoise"
+                />
+                <feDisplacementMap in="SourceGraphic" scale="1" />
+              </filter>
+              <linearGradient id="roadGrad" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#f1f5f9" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Road / path -->
+            <rect
+              x="60"
+              y="360"
+              width="980"
+              height="60"
+              fill="url(#roadGrad)"
+              class="cartoon-stroke"
+            />
+            <g
+              id="dashes"
+              stroke="#94a3b8"
+              stroke-width="6"
+              stroke-linecap="round"
+            >
+              <line x1="110" y1="390" x2="170" y2="390" />
+              <line x1="220" y1="390" x2="280" y2="390" />
+              <line x1="330" y1="390" x2="390" y2="390" />
+              <line x1="440" y1="390" x2="500" y2="390" />
+              <line x1="550" y1="390" x2="610" y2="390" />
+              <line x1="660" y1="390" x2="720" y2="390" />
+              <line x1="770" y1="390" x2="830" y2="390" />
+              <line x1="880" y1="390" x2="940" y2="390" />
+            </g>
+
+            <!-- Stations -->
+            <g id="stations">
+              <!-- Mining -->
+              <g id="station-mining" transform="translate(60,60)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <path
+                  d="M20 90 L60 30 L100 90 Z"
+                  fill="#fde68a"
+                  class="cartoon-stroke"
+                />
+                <circle
+                  cx="120"
+                  cy="70"
+                  r="16"
+                  fill="#6ee7b7"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Mining
+                </text>
+              </g>
+              <!-- Mining Asset Update-->
+              <g id="station-miningPreTransfer" transform="translate(180,200)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <path
+                  d="M20 90 L60 30 L100 90 Z"
+                  fill="#fde68a"
+                  class="cartoon-stroke"
+                />
+                <circle
+                  cx="120"
+                  cy="70"
+                  r="16"
+                  fill="#6ee7b7"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Mining - Asset Update
+                </text>
+              </g>
+              <!-- Transport A -->
+              <g id="station-tA" transform="translate(300,60)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <rect
+                  x="20"
+                  y="45"
+                  width="140"
+                  height="40"
+                  rx="10"
+                  fill="#93c5fd"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Transport A
+                </text>
+              </g>
+              <!-- Transport A - Asset Update-->
+              <g id="station-tAPreTransfer" transform="translate(420,200)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <rect
+                  x="20"
+                  y="45"
+                  width="140"
+                  height="40"
+                  rx="10"
+                  fill="#93c5fd"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Transport A - Asset Update
+                </text>
+              </g>
+              <!-- Manufacturer -->
+              <g id="station-mfg" transform="translate(540,60)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <rect
+                  x="24"
+                  y="34"
+                  width="132"
+                  height="56"
+                  rx="10"
+                  fill="#fda4af"
+                  class="cartoon-stroke"
+                />
+                <circle
+                  cx="160"
+                  cy="86"
+                  r="10"
+                  fill="#94a3b8"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Manufacturer
+                </text>
+              </g>
+              <!-- Manufacturer - Asset Update -->
+              <g id="station-mfgPreTransfer" transform="translate(660,200)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <rect
+                  x="24"
+                  y="34"
+                  width="132"
+                  height="56"
+                  rx="10"
+                  fill="#fda4af"
+                  class="cartoon-stroke"
+                />
+                <circle
+                  cx="160"
+                  cy="86"
+                  r="10"
+                  fill="#94a3b8"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Manufacturer - Asset Update
+                </text>
+              </g>
+              <!-- Transport B -->
+              <g id="station-tB" transform="translate(780,60)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <rect
+                  x="20"
+                  y="45"
+                  width="140"
+                  height="40"
+                  rx="10"
+                  fill="#86efac"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Transport B
+                </text>
+              </g>
+              <!-- Transport B - Asset Update -->
+              <g id="station-tBPreTransfer" transform="translate(900,200)">
+                <rect
+                  width="180"
+                  height="120"
+                  rx="18"
+                  class="cartoon-stroke cartoon-fill"
+                />
+                <rect
+                  x="20"
+                  y="45"
+                  width="140"
+                  height="40"
+                  rx="10"
+                  fill="#86efac"
+                  class="cartoon-stroke"
+                />
+                <text x="90" y="112" text-anchor="middle" class="label">
+                  Transport B - Asset Update
+                </text>
+              </g>
+            </g>
+
+            <!-- Asset truck (cartoony) -->
+            <g id="truck" transform="translate(70,360)">
+              <rect
+                x="0"
+                y="-28"
+                width="86"
+                height="36"
+                rx="8"
+                fill="#ffffff"
+                class="cartoon-stroke"
+              />
+              <rect
+                x="46"
+                y="-36"
+                width="70"
+                height="44"
+                rx="8"
+                fill="#93c5fd"
+                class="cartoon-stroke"
+              />
+              <circle cx="24" cy="12" r="10" fill="#111827" />
+              <circle cx="86" cy="12" r="10" fill="#111827" />
+              <text
+                id="truckLabel"
+                x="80"
+                y="-8"
+                text-anchor="middle"
+                class="label"
+              >
+                Asset #001
+              </text>
+            </g>
+
+            <!-- Tooltip container (HTML-like within SVG) -->
+            <g id="tip" opacity="0">
+              <rect
+                x="0"
+                y="0"
+                rx="10"
+                width="240"
+                height="80"
+                fill="#ffffff"
+                class="cartoon-stroke"
+              />
+              <!--              <text x="16" y="26" class="label">Stage</text>-->
+              <text id="tipStage" x="16" y="46" fill="#334155" font-size="14">
+                Mining
+              </text>
+              <text x="16" y="64" class="label">Action</text>
+              <text id="tipAction" x="70" y="64" fill="#334155" font-size="12">
+                Create Asset
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="panel" style="flex: 1 1 300px">
+          <h3>Controls</h3>
+          <div class="controls">
+            <button id="next">Next ▶︎</button>
+            <button id="reset" class="ghost">↺ Reset</button>
+          </div>
+
+          <div class="legend" style="margin-top: 10px">
+            <span class="dot" style="background: var(--accent)"></span> Mining
+            <span class="dot" style="background: var(--accent-2)"></span>
+            Transport A
+            <span class="dot" style="background: var(--accent-3)"></span>
+            Manufacturer
+            <span class="dot" style="background: var(--accent-4)"></span>
+            Transport B
+          </div>
+          <div style="margin-top: 12px" class="callout">
+            Description: A self-contained HTML/SVG demo that simulates a simple
+            supply chain on Hyperledger Fabric advancing an “asset” truck
+            through Mining → Transport A → Manufacturer → Transport B while
+            showing create/transfer/update steps and per-entity emissions
+            updates.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- Demo event timeline (replace with live HLF events) ---
+      const demoEvents = [
+        {
+          station: "Mining",
+          action: "Create Asset - a new asset is created by the Mining Co",
+          label: "Asset #001",
+          x: 70,
+        },
+        {
+          station: "Mining - Asset Update",
+          action:
+            "Before the asset ownership transfers to Transport A, the Mining company updates the previously created asset record with its associated emissions values",
+          label: "Asset #001",
+          x: 190,
+        },
+        {
+          station: "Transport A",
+          action:
+            "The asset containing all information input by the Mining company now has its asset record updated to reflect ownership by Transport A",
+          label: "Asset #001",
+          x: 310,
+        },
+        {
+          station: "Transport A - Asset Update",
+          action:
+            "Before the asset ownership transfers to the Manufacturer, Transport A updates the previously created asset to also include its associated emissions values in addition to those previously added.",
+          label: "Asset #001",
+          x: 430,
+        },
+        {
+          station: "Manufacturer",
+          action:
+            "The asset containing all information input by the Mining company as well as Transport A now has its asset record updated to reflect ownership by Manufacturer",
+          label: "Asset #001",
+          x: 550,
+        },
+        {
+          station: "Manufacturer - Asset Update",
+          action:
+            "Before the asset ownership transfers to the Transport B, Manufacturer updates the previously created asset to also include its associated emissions values in addition to those previously added.",
+          label: "Asset #001",
+          x: 670,
+        },
+        {
+          station: "Transport B",
+          action:
+            "The asset containing all information input by the Mining company, Transport A, and Manufacturer now has its asset record updated to reflect ownership by Transport B",
+          label: "Asset #001",
+          x: 790,
+        },
+        {
+          station: "Transport B - Asset Update",
+          action:
+            "Before the asset ownership transfers to the next entity, Transport B updates the previously created asset to also include its associated emissions values in addition to those previously added.",
+          label: "Asset #001",
+          x: 910,
+        },
+      ];
+
+      // Elements
+      const truck = document.getElementById("truck");
+      const truckLabel = document.getElementById("truckLabel");
+      const tip = document.getElementById("tip");
+      const tipStage = document.getElementById("tipStage");
+      const tipAction = document.getElementById("tipAction");
+
+      const $ = (sel) => document.querySelector(sel);
+      const nextBtn = $("#next");
+      const resetBtn = $("#reset");
+
+      // State
+      let seg = 0; // index of current waypoint in demoEvents
+      let animId = null;
+      let isAnimating = false;
+
+      const LERP = (a, b, u) => a + (b - a) * u;
+
+      function setTruckX(x) {
+        truck.setAttribute("transform", `translate(${x},360)`);
+      }
+      function setTruckLabel(txt) {
+        truckLabel.textContent = txt;
+      }
+      //      function showTipAt(x, station, action) {
+      //        tip.setAttribute("transform", `translate(${x - 10},120)`);
+      //        tipStage.textContent = station;
+      //        tipAction.textContent = action;
+      //        tip.setAttribute("opacity", "1");
+      //      }
+      function updateStatusCard(station, action) {
+        document.getElementById("statusStation").textContent = station;
+        document.getElementById("statusAction").textContent = action;
+      }
+
+      function showTipAt(x, station, action) {
+        const topY = 12; // keep the tooltip near the top of the SVG
+        const tipW = 240; // must match the <rect> width in the tooltip
+        const svgW = 1100; // viewBox width: 0..1100
+        const pad = 10; // left/right padding
+
+        // Center the tooltip over x, but clamp so it never runs off the edges
+        const left = Math.max(pad, Math.min(x - tipW / 2, svgW - tipW - pad));
+
+        tip.setAttribute("transform", `translate(${left},${topY})`);
+        tipStage.textContent = station;
+        tipAction.textContent = action;
+        tip.setAttribute("opacity", "1");
+      }
+
+      function initScene() {
+        seg = 0;
+        cancelAnimationFrame(animId);
+        isAnimating = false;
+        setTruckX(demoEvents[0].x);
+        setTruckLabel(demoEvents[0].label);
+        updateStatusCard(demoEvents[0].station, demoEvents[0].action);
+        if (nextBtn) nextBtn.disabled = false;
+      }
+
+      // Animate between two X positions, then stop and await the next click
+      function animateTo(targetX, durationMs = 1200) {
+        if (isAnimating) return;
+        isAnimating = true;
+        if (nextBtn) nextBtn.disabled = true;
+
+        const start = performance.now();
+        const startX = parseFloat(
+          truck.getAttribute("transform").match(/translate\(([^,]+)/)[1]
+        );
+
+        const tick = (now) => {
+          const e = Math.min(1, (now - start) / durationMs);
+          // ease in-out cubic
+          const u = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2;
+          const x = LERP(startX, targetX, u);
+          setTruckX(x);
+
+          if (e < 1) {
+            animId = requestAnimationFrame(tick);
+          } else {
+            isAnimating = false;
+            if (nextBtn) nextBtn.disabled = false;
+          }
+        };
+        animId = requestAnimationFrame(tick);
+      }
+
+      // NEXT: move to the next waypoint and show its tooltip/action
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          const cur = demoEvents[seg];
+          const next = demoEvents[Math.min(seg + 1, demoEvents.length - 1)];
+
+          if (seg === demoEvents.length - 1) {
+            nextBtn.disabled = true; // already at final stop
+            return;
+          }
+
+          animateTo(next.x);
+
+          // After the animation, update tooltip/labels and advance the segment
+          setTimeout(() => {
+            setTruckLabel(next.label);
+            updateStatusCard(next.station, next.action);
+            seg++;
+            if (seg === demoEvents.length - 1) {
+              nextBtn.disabled = true; // final stop reached
+            }
+          }, 1250);
+        });
+      }
+
+      resetBtn.addEventListener("click", initScene);
+
+      //      // Optional: hover tooltips for stations
+      //      const stationTips = {
+      //        "station-mining": {
+      //          station: "Mining",
+      //          action: "Create new blank asset owned by Mining Co",
+      //          x: demoEvents[0].x,
+      //        },
+      //        "station-miningUpdate": {
+      //          station: "Mining Update",
+      //          action: "Update asset values",
+      //          x: demoEvents[1].x,
+      //        },
+      //        "station-tA": {
+      //          station: "Transport A",
+      //          action: "Update asset ownership",
+      //          x: demoEvents[2].x,
+      //        },
+      //        "station-mfg": {
+      //          station: "Manufacturer",
+      //          action: "Update asset ownership",
+      //          x: demoEvents[3].x,
+      //        },
+      //        "station-tB": {
+      //          station: "Transport B",
+      //          action: "Update asset ownership",
+      //          x: demoEvents[4].x,
+      //        },
+      //      };
+      //      Object.keys(stationTips).forEach((id) => {
+      //        const el = document.getElementById(id);
+      //        el.style.cursor = "pointer";
+      //        el.addEventListener("mouseenter", () => {
+      //          const s = stationTips[id];
+      //          showTipAt(s.x, s.station, s.action);
+      //        });
+      //      });
+
+      initScene();
+    </script>
+  </body>
+</html>
